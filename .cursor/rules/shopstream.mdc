@@ -1,0 +1,17 @@
+---
+description: ShopStream storefront rules for the frontend repo
+alwaysApply: true
+---
+
+# ShopStream storefront
+
+The product spec is `../plan.md` while this folder sits next to it. This app and the API stay separate pnpm workspaces. Do not merge them back unless asked. Locked versions stay pinned: Next.js 16.4.6, TypeScript 5.9.3, zod 4.6.7, pnpm 10.34.9. Client state is Zustand. Do not import the backend source; call its HTTP API.
+
+- Request and response shapes come from `@shopstream/c
+ontracts` at `../packages/contracts`. Both apps link that one package. Do not copy it.
+- Money is integer cents in state. Convert only in the price formatter.
+- Use the tokens in `src/app/globals.css`. Use shadcn/ui primitives. Do not hard-code colors.
+- Every data view has a layout-matching skeleton, an empty state with a next step, and an error state with a retry.
+- Check 375px and 1280px, light and dark, and keyboard only before a UI change is done.
+- No placeholder copy, fake urgency, or shopper-facing words like "embedding" or "vector".
+- `cacheComponents` stays off so product and order pages show live stock.
